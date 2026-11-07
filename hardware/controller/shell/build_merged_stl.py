@@ -1,8 +1,8 @@
 """Build ready-to-print STLs of both shell halves.
 
-The top shell comes out with the two reference brackets (D-pad and A/B
-collars, ribs and all four membrane posts) already boolean-unioned in, so
-there is nothing to import or Combine in Fusion.
+The top shell comes out with its membrane mounts (D-pad and A/B collars,
+flange-stop pads, the bridge and rib, and all four locating posts) built
+in, so there is nothing to import or Combine in Fusion.
 
 Parameters are read straight out of build_controller_shell.py rather than
 duplicated here, so this can't silently drift from the parametric model.
@@ -18,7 +18,6 @@ import shapely.geometry as sg
 import trimesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-EXTRACTS = os.path.join(HERE, 'reference-extracts')
 OUT = os.path.join(HERE, 'stl')
 
 ARC_SEGMENTS = 256   # stadium arc resolution
@@ -92,6 +91,88 @@ def union(a, b):
 EPS = 1.0   # overshoot so cuts break cleanly through faces
 
 
+# ── Membrane mounts ────────────────────────────────────────────────────────
+# Collars that guide the Game Boy Pocket D-pad and A/B buttons, pads that set
+# how far the buttons stand proud (their flanges stop against them), and
+# tapered posts that locate the membranes on the board. Original parametric
+# geometry; the sizes are the fit dimensions the GBP parts need.
+MOUNT_Z0        = 4.35    # collar / rib bottom: the membrane's top surface
+FLANGE_STOP_Z   = 7.15    # pad underside: where button flanges stop
+POST_TIP_DIA    = 1.5     # membrane locating posts: diameter at the board
+POST_ROOT_DIA   = 2.4     #                          diameter at the collar
+POST_BIG_DIA    = 3.0     # the lower A/B post is straight and thicker
+DPAD_COLLAR_ID  = 24.6    # D-pad flange guide
+DPAD_COLLAR_W   = 1.5
+DPAD_POSTS      = [(-11.49, 9.485), (11.09, -10.445)]   # from the D-pad centre
+DPAD_POST_TAB   = 4.2     # tab that carries each post out to the collar
+BTN_COLLAR_ID   = 9.8     # A/B flange guide (buttons are 9.75 mm)
+BTN_COLLAR_W    = 1.4
+AB_POST_TOP     = (27.82, 3.77)     # tapered post between the buttons, above
+AB_POST_LOW     = (28.18, -6.29)    # straight post between them, below
+AB_BRIDGE       = (25.5, 30.5, 2.6, 5.0)   # x0 x1 y0 y1: links the collars, carries the top post
+AB_RIB_Y        = (-7.5, -5.1)             # rib along the bottom of both collars
+
+
+def frustum(cx, cy, d0, d1, z0, z1):
+    """Tapered post: diameter d0 at z0, d1 at z1."""
+    m = trimesh.creation.cylinder(radius=1.0, height=1.0, sections=CYL_SEGMENTS)
+    v = m.vertices.copy()
+    top = v[:, 2] > 0
+    r = np.where(top, d1 / 2.0, d0 / 2.0)
+    v[:, 0] *= r
+    v[:, 1] *= r
+    v[:, 2] = np.where(top, z1, z0)
+    v[:, 0] += cx
+    v[:, 1] += cy
+    return trimesh.Trimesh(v, m.faces, process=True)
+
+
+def ring(cx, cy, id_, w, z0, z1):
+    return diff(cyl(cx, cy, id_ + 2 * w, z0, z1), cyl(cx, cy, id_, z0 - EPS, z1 + EPS))
+
+
+def build_mounts(top_inner):
+    dx, dy = P['DPAD_CENTER']
+    # D-pad: collar, flange-stop pad with the cross through it, two posts on tabs
+    od = DPAD_COLLAR_ID + 2 * DPAD_COLLAR_W
+    m = ring(dx, dy, DPAD_COLLAR_ID, DPAD_COLLAR_W, MOUNT_Z0, FLANGE_STOP_Z + 0.01)
+    m = union(m, diff(cyl(dx, dy, od, FLANGE_STOP_Z, top_inner + 0.01),
+                      prism(cross(dx, dy, P['DPAD_SPAN'] + P['DPAD_CUTOUT_CLEARANCE'],
+                                  P['DPAD_ARM_W'] + P['DPAD_CUTOUT_CLEARANCE']),
+                            FLANGE_STOP_Z - EPS, top_inner + EPS)))
+    for ox, oy in DPAD_POSTS:
+        px, py = dx + ox, dy + oy
+        # tab from the collar wall out to the post, hanging from the face
+        ang = math.atan2(oy, ox)
+        r0 = DPAD_COLLAR_ID / 2.0
+        r1 = math.hypot(ox, oy)
+        mx, my = dx + math.cos(ang) * (r0 + r1) / 2.0, dy + math.sin(ang) * (r0 + r1) / 2.0
+        tab = box(-(r1 - r0) / 2.0 - 0.5, (r1 - r0) / 2.0 + 0.5,
+                  -DPAD_POST_TAB / 2.0, DPAD_POST_TAB / 2.0, MOUNT_Z0, top_inner + 0.01)
+        tab.apply_transform(trimesh.transformations.rotation_matrix(ang, [0, 0, 1]))
+        tab.apply_translation([mx, my, 0])
+        m = union(m, tab)
+        m = union(m, cyl(px, py, DPAD_POST_TAB, MOUNT_Z0, top_inner + 0.01))
+        m = union(m, frustum(px, py, POST_TIP_DIA, POST_ROOT_DIA, P['PCB_THICKNESS'], MOUNT_Z0 + 0.01))
+
+    # A/B: a collar and flange-stop pad per button, a bridge and a rib between them
+    hole = P['BTN_DIA'] + P['BUTTON_CUTOUT_CLEARANCE']
+    for bx, by in (P['BTN_A'], P['BTN_B']):
+        m = union(m, ring(bx, by, BTN_COLLAR_ID, BTN_COLLAR_W, MOUNT_Z0, FLANGE_STOP_Z + 0.01))
+        m = union(m, diff(cyl(bx, by, BTN_COLLAR_ID + 2 * BTN_COLLAR_W, FLANGE_STOP_Z, top_inner + 0.01),
+                          cyl(bx, by, hole, FLANGE_STOP_Z - EPS, top_inner + EPS)))
+    ax, bx = P['BTN_A'][0], P['BTN_B'][0]
+    x0, x1, y0, y1 = AB_BRIDGE
+    web = union(box(x0, x1, y0, y1, MOUNT_Z0, top_inner + 0.01),
+                box(bx, ax, AB_RIB_Y[0], AB_RIB_Y[1], MOUNT_Z0, top_inner + 0.01))
+    for cx_, cy_ in (P['BTN_A'], P['BTN_B']):          # keep the button bores clear
+        web = diff(web, cyl(cx_, cy_, BTN_COLLAR_ID, MOUNT_Z0 - EPS, top_inner + EPS))
+    m = union(m, web)
+    m = union(m, frustum(*AB_POST_TOP, POST_TIP_DIA, POST_ROOT_DIA, P['PCB_THICKNESS'], MOUNT_Z0 + 0.01))
+    m = union(m, cyl(*AB_POST_LOW, POST_BIG_DIA, P['PCB_THICKNESS'], MOUNT_Z0 + 0.01))
+    return m
+
+
 def build_top():
     cx, cy = P['PCB_CENTER_X'], P['PCB_CENTER_Y']
     top_outer, top_inner = P['TOP_OUTER_Z'], P['TOP_INNER_Z']
@@ -130,19 +211,8 @@ def build_top():
                         P['PCB_THICKNESS'] - EPS,
                         P['PCB_THICKNESS'] + P['SCREW_PILOT_DEPTH']))
 
-    # Membrane mounts (D-pad and A/B collars, ribs and posts). They aren't
-    # published: they're adapted from the Lensless GBP shell, whose licence
-    # (CC BY-NC-ND) doesn't allow sharing adaptations. Make your own with
-    # build_brackets.py from your own download; without them this builds
-    # the bare top shell.
-    names = ('dpad_bracket_positioned.stl', 'ab_bracket_positioned.stl')
-    if all(os.path.exists(os.path.join(EXTRACTS, n)) for n in names):
-        for name in names:
-            m = union(m, trimesh.load(os.path.join(EXTRACTS, name)))
-            print(f'  unioned {name}')
-    else:
-        print('  no reference-extracts/: building the top shell WITHOUT membrane mounts')
-        print('  (run build_brackets.py on your own Lensless download first, see README.md)')
+    # Membrane mounts: original geometry, see build_mounts()
+    m = union(m, build_mounts(top_inner))
     return m
 
 

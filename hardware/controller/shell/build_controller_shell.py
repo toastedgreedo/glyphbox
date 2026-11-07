@@ -11,15 +11,11 @@ and TopShellBody -- not sub-components, so this works in both "Part" and
   - TopShellBody (front half: D-pad cross cutout, A/B button holes,
     micro-USB notch, screw pilot bosses)
 
-NONE of the membrane posts, collars or ribs are built by this script.
-They come from two pre-positioned meshes in reference-extracts/, both
-extracted directly out of the Lensless GBP reference shell rather than
-parametrically approximated (earlier attempts at approximating them never
-matched the real part):
-  - dpad_bracket_positioned.stl : D-pad collar + cross plate + 2 posts
-  - ab_bracket_positioned.stl   : A/B housings + rib + 2 posts
-Insert Mesh each (units = mm), leave them where they land, and
-boolean-Join onto TopShellBody. See the run() completion message.
+The membrane mounts (collars, flange-stop pads, bridge, rib and the four
+locating posts) are not built by this Fusion script. build_merged_stl.py
+builds them as original parametric geometry and writes print-ready STLs
+of both halves; use those for printing, and this script for editing the
+shell body in Fusion.
 
 The two shells close with M2.5 screws through the existing PCB mounting
 holes: a clearance hole up through the bottom shell's standoff into a
@@ -159,11 +155,8 @@ BTN_B = _to_local(171.459, 101.430)
 BTN_DIA = 9.75
 BUTTON_CUTOUT_CLEARANCE = 0.4  # added to diameter for our own fit margin
 
-# Membrane locating posts are NOT built parametrically at all anymore.
-# Both the D-pad and A/B posts (and the collars/ribs they sit on) come from
-# geometry extracted directly out of the Lensless GBP reference mesh --
-# see reference-extracts/ and the run() completion message. Earlier versions
-# approximated them with tapered extrudes; that never matched the real part.
+# Membrane locating posts, collars, pads and ribs are built by
+# build_merged_stl.py (see build_mounts() there), not by this Fusion script.
 
 # MICRO-USB cutout (confirmed -- the Pico on this board is an original
 # Pico with a micro-USB port, NOT USB-C; the 8.0 x 2.589mm shell matches a
@@ -482,14 +475,10 @@ def run(context):
             'changes the shell orientation (Y-flip fix) and raises the front '
             'shell 2mm, so old bodies will not line up with the new ones.\n\n'
             'Front shell outer face is now at Z=%.3f (was 7.395), raised so '
-            'the reference membrane posts fit at full height.\n\n'
-            'NEXT STEPS in Fusion:\n'
-            '1. Insert Mesh reference-extracts/dpad_bracket_positioned.stl '
-            'and reference-extracts/ab_bracket_positioned.stl (units = mm). '
-            'Both are already positioned in this shell frame -- do not move '
-            'them. Boolean-Join each onto TopShellBody. They carry the '
-            'collars, ribs and ALL membrane posts, taken straight from the '
-            'Lensless reference mesh.\n'
+            'the membrane posts fit at full height.\n\n'
+            'NEXT STEPS:\n'
+            '1. The membrane mounts are built by build_merged_stl.py, which '
+            'writes print-ready STLs of both halves.\n'
             '2. To check fit, insert glyphbox-controller.step and translate '
             'it by (-150.358, +101.445, 0). That is a pure translation -- no '
             'rotation or mirroring. It contains the PCB and the Pico body '
