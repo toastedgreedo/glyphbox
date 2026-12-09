@@ -96,6 +96,7 @@ EPS = 1.0   # overshoot so cuts break cleanly through faces
 # how far the buttons stand proud (their flanges stop against them), and
 # tapered posts that locate the membranes on the board. Original parametric
 # geometry; the sizes are the fit dimensions the GBP parts need.
+POST_Z0         = P['PCB_THICKNESS'] + P['POST_GAP']   # where every post stops, short of the board
 MOUNT_Z0        = 4.35    # collar / rib bottom: the membrane's top surface
 FLANGE_STOP_Z   = 7.15    # pad underside: where button flanges stop
 POST_TIP_DIA    = 1.5     # membrane locating posts: diameter at the board
@@ -153,7 +154,7 @@ def build_mounts(top_inner):
         tab.apply_translation([mx, my, 0])
         m = union(m, tab)
         m = union(m, cyl(px, py, DPAD_POST_TAB, MOUNT_Z0, top_inner + 0.01))
-        m = union(m, frustum(px, py, POST_TIP_DIA, POST_ROOT_DIA, P['PCB_THICKNESS'], MOUNT_Z0 + 0.01))
+        m = union(m, frustum(px, py, POST_TIP_DIA, POST_ROOT_DIA, POST_Z0, MOUNT_Z0 + 0.01))
 
     # A/B: a collar and flange-stop pad per button, a bridge and a rib between them
     hole = P['BTN_DIA'] + P['BUTTON_CUTOUT_CLEARANCE']
@@ -168,8 +169,8 @@ def build_mounts(top_inner):
     for cx_, cy_ in (P['BTN_A'], P['BTN_B']):          # keep the button bores clear
         web = diff(web, cyl(cx_, cy_, BTN_COLLAR_ID, MOUNT_Z0 - EPS, top_inner + EPS))
     m = union(m, web)
-    m = union(m, frustum(*AB_POST_TOP, POST_TIP_DIA, POST_ROOT_DIA, P['PCB_THICKNESS'], MOUNT_Z0 + 0.01))
-    m = union(m, cyl(*AB_POST_LOW, POST_BIG_DIA, P['PCB_THICKNESS'], MOUNT_Z0 + 0.01))
+    m = union(m, frustum(*AB_POST_TOP, POST_TIP_DIA, POST_ROOT_DIA, POST_Z0, MOUNT_Z0 + 0.01))
+    m = union(m, cyl(*AB_POST_LOW, POST_BIG_DIA, POST_Z0, MOUNT_Z0 + 0.01))
     return m
 
 
@@ -205,11 +206,11 @@ def build_top():
 
     # M2.5 pilot bosses down onto the PCB
     for (hx, hy) in P['MOUNT_HOLES']:
-        m = union(m, cyl(hx, hy, P['BOSS_OD'], P['PCB_THICKNESS'], top_inner))
+        m = union(m, cyl(hx, hy, P['BOSS_OD'], POST_Z0, top_inner))
     for (hx, hy) in P['MOUNT_HOLES']:
         m = diff(m, cyl(hx, hy, P['SCREW_PILOT_DIA'],
-                        P['PCB_THICKNESS'] - EPS,
-                        P['PCB_THICKNESS'] + P['SCREW_PILOT_DEPTH']))
+                        POST_Z0 - EPS,
+                        POST_Z0 + P['SCREW_PILOT_DEPTH']))
 
     # Membrane mounts: original geometry, see build_mounts()
     m = union(m, build_mounts(top_inner))

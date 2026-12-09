@@ -131,12 +131,20 @@ STANDOFF_H = 4.0 + 0.3  # confirmed protrusion + margin
 # with M2.5 screws through these: the bottom shell has a bearing standoff
 # the PCB rests on with a clearance hole straight through, and the top
 # shell has a matching boss with a blind pilot hole the screw threads into.
-MOUNT_HOLES = [_to_local(123.5, 122.5), _to_local(174.5, 122.5)]
+# Two at the bottom of the board, two at the top (the USB end), the top
+# pair mirrored from the bottom pair about the board's centre line.
+MOUNT_HOLES = [_to_local(123.5, 122.5), _to_local(174.5, 122.5),
+               _to_local(123.5, 80.4), _to_local(174.5, 80.4)]
 BOSS_OD = 5.5
 SCREW_CLEARANCE_DIA = 2.8  # through the bottom shell -- screw passes freely
 SCREW_PILOT_DIA = 2.1      # blind pilot in the top boss, for M2.5 self-tapping
                            # into printed plastic (placeholder, see docstring)
 SCREW_PILOT_DEPTH = 5.0
+
+# Air left between the board's top face and everything on the top shell that
+# reaches down to it (screw bosses and membrane posts). At 0 the first resin
+# print would not close: the posts hit the board and had to be clipped.
+POST_GAP = 0.4
 
 # Pico footprint (from the PCB STEP, converted to this shell's local
 # frame) -- needed to keep the D-pad collar clear of it.
@@ -404,18 +412,19 @@ def build_top_shell(root):
         extrude_cut(comp, largest_profile(sk_btn), 0, PICO_CHAN_OUTER_Z, body)
 
     # Screw bosses with blind pilot holes, reaching down from the ceiling to
-    # the PCB's top surface so the boss bottoms out on the board and the
-    # screw (up through the bottom shell) clamps the stack together.
+    # POST_GAP above the PCB's top surface. The shell rims meet before the
+    # bosses touch the board, so print growth can't stop the shell closing.
     for (mx, my) in MOUNT_HOLES:
-        boss_height = TOP_INNER_Z - PCB_THICKNESS
+        boss_z0 = PCB_THICKNESS + POST_GAP
+        boss_height = TOP_INNER_Z - boss_z0
         sk_boss = comp.sketches.add(xy)
         sk_boss.sketchCurves.sketchCircles.addByCenterRadius(pt(mx, my), mm(BOSS_OD / 2.0))
-        extrude_join(comp, largest_profile(sk_boss), PCB_THICKNESS, boss_height, body)
+        extrude_join(comp, largest_profile(sk_boss), boss_z0, boss_height, body)
 
         sk_pilot = comp.sketches.add(xy)
         sk_pilot.sketchCurves.sketchCircles.addByCenterRadius(
             pt(mx, my), mm(SCREW_PILOT_DIA / 2.0))
-        extrude_cut(comp, largest_profile(sk_pilot), PCB_THICKNESS, SCREW_PILOT_DEPTH, body)
+        extrude_cut(comp, largest_profile(sk_pilot), boss_z0, SCREW_PILOT_DEPTH, body)
 
     # micro-USB notch through the TOP end wall (+Y -- the USB end of the board;
     # see _to_local() for why +Y is the top). The cut is SYMMETRIC about the

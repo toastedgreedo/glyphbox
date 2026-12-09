@@ -1,6 +1,6 @@
 # Controller shell
 
-Two printed halves that close around the controller board with two M2.5 screws.
+Two printed halves that close around the controller board with four M2.5 screws. Every post on the front half stops 0.4 mm short of the board (`POST_GAP`), so the halves close even if the print grows a little.
 
 | File | What it is |
 |---|---|

@@ -27,5 +27,5 @@ Controller,Raspberry Pi Pico,1,,,confirmed,Soldered flat by its castellated edge
 Controller,Game Boy Pocket reproduction membranes (D-pad + A/B),1 set,Reproduction GBP parts,,confirmed,
 Controller,"Game Boy Pocket reproduction buttons (D-pad, A, B)",1 set,Reproduction GBP parts,,confirmed,
 Controller,10 x 2 mm magnet,2,,,confirmed (size assumed same as console),Stacked and glued together in the controller shell
-Controller,M2.5 screws,2,,,assumed,PCB mounting holes
+Controller,M2.5 screws,4,,,assumed,PCB mounting holes (two at the top, two at the bottom)
 Controller,USB cable (coiled),1,,,assumed,Pico to the console's front socket

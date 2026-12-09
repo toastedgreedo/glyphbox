@@ -65,7 +65,7 @@ The speaker is a Game Boy DMG speaker, driven by a small PAM8403 amplifier board
 3. Install CircuitPython on the Pico. Hold BOOTSEL while plugging it in, then drag the CircuitPython `.uf2` file onto the drive that appears.
 4. Copy `adafruit_hid` from the Adafruit CircuitPython library bundle into the Pico's `lib/` folder, and [`code.py`](https://github.com/JarodAlvarez/glyphbox/blob/main/hardware/controller/firmware/code.py) to its root.
 5. Before fitting the membranes, test it: plug it into any computer and short each button's pads with tweezers. The arrows, Z and F2 keys should register.
-6. Fit the reproduction Game Boy Pocket membranes and buttons, then close the printed shell with two M2.5 screws. Glue two stacked 10 × 2 mm magnets into the shell's magnet pocket.
+6. Fit the reproduction Game Boy Pocket membranes and buttons, then close the printed shell with four M2.5 screws. Glue two stacked 10 × 2 mm magnets into the shell's magnet pocket.
 
 The controller is a USB keyboard, so it needs no driver:
 
