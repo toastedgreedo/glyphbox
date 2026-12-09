@@ -23,5 +23,11 @@
   "id": "sunset-run",
   "title": "SUNSET RUN",
   "cards": 8
+ },
+ {
+  "id": "sw-arcade",
+  "title": "SW ARCADE",
+  "cards": 8,
+  "playOnly": true
  }
 ]

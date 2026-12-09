@@ -248,7 +248,7 @@ function renderExamples() {
 }
 const DEFAULT_EXAMPLE = 'runner';       // what a first visit opens on
 fetch('examples/index.json').then(r => r.json()).then(list => {
-  examples = examples.concat(list);
+  examples = examples.concat(list.filter(x => !x.playOnly));   // play-only games ship no source
   renderExamples();
   if (!restored && list.some(x => x.id === DEFAULT_EXAMPLE)) loadExample(DEFAULT_EXAMPLE);
 })

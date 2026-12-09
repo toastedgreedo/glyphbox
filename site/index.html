@@ -251,7 +251,7 @@ $ <b>glyph print</b> mygame.gbcart -o cards.pdf</pre>
   glyphStill(document.getElementById('st4'), 'scan');
 
   const GAMES = [['sunset-run', 'SUNSET RUN', 8], ['glyph-golf', 'GLYPH GOLF', 8], ['tennis', 'TENNIS', 4],
-                 ['chess', 'CHESS', 8], ['runner', 'RUNNER', 2]];
+                 ['chess', 'CHESS', 8], ['runner', 'RUNNER', 2], ['sw-arcade', 'SW ARCADE', 8]];
   const grid = document.getElementById('gamegrid');
   GAMES.forEach(([id, title, n], i) => {
     const a = document.createElement('a'); a.className = 'game' + (i ? '' : ' sel'); a.href = 'play/';
