@@ -1,6 +1,6 @@
 # Hardware
 
-Everything needed to build a GLYPHBOX console and its controller. The [build guide](https://jarodalvarez.github.io/glyphbox/docs/build.html) walks through it step by step.
+Everything needed to build a GLYPHBOX console and its controller. The [build guide](https://toastedgreedo.github.io/glyphbox/docs/build.html) walks through it step by step.
 
 | Folder | What's in it |
 |---|---|

@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS, SITE = ROOT / "docs", ROOT / "site"
 
 NAV = [("PLAY", "play/"), ("LEARN", "learn/"), ("DOCS", "docs/"), ("PLAYGROUND", "playground/"),
-       ("GITHUB", "https://github.com/JarodAlvarez/glyphbox")]
+       ("GITHUB", "https://github.com/toastedgreedo/glyphbox")]
 
 
 def front_matter(text):
@@ -196,7 +196,7 @@ def main():
     for D in docs:
         rows.append(f'<li><a href="{D["slug"]}.html"><canvas data-px="{px_text(D["title"])}" data-scale="3"></canvas>'
                     f'<span>{blurbs.get(D["slug"], "")} →</span></a></li>')
-    rows.append('<li><a href="https://github.com/JarodAlvarez/glyphbox/tree/main/devkit">'
+    rows.append('<li><a href="https://github.com/toastedgreedo/glyphbox/tree/main/devkit">'
                 '<canvas data-px="DEVKIT" data-scale="3"></canvas><span>THE GLYPH COMMAND LINE TOOL →</span></a></li>')
     body = ('<h1 class="bar bar-title" aria-label="Docs"><canvas data-px="DOCS" data-scale="3"></canvas>'
             '<span class="mark" data-logo="mark"></span></h1>'

@@ -17,8 +17,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://jarodalvarez.github.io/glyphbox/"
-Source = "https://github.com/JarodAlvarez/glyphbox"
+Homepage = "https://toastedgreedo.github.io/glyphbox/"
+Source = "https://github.com/toastedgreedo/glyphbox"
 
 [project.scripts]
 glyph = "glyph.cli:main"

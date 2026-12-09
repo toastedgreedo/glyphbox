@@ -3,10 +3,10 @@
 `glyph` is the command-line devkit for GLYPHBOX games.
 
 ```bash
-pip install "git+https://github.com/JarodAlvarez/glyphbox#subdirectory=devkit"
+pip install "git+https://github.com/toastedgreedo/glyphbox#subdirectory=devkit"
 ```
 
-It also needs **LuaJIT** on your PATH, which compiles your Lua into the cart (`brew install luajit` or `apt install luajit`). `glyph run` also needs the GLYPHBOX emulator from [Releases](https://github.com/JarodAlvarez/glyphbox/releases).
+It also needs **LuaJIT** on your PATH, which compiles your Lua into the cart (`brew install luajit` or `apt install luajit`). `glyph run` also needs the GLYPHBOX emulator from [Releases](https://github.com/toastedgreedo/glyphbox/releases).
 
 | Command | What it does |
 |---|---|
@@ -31,6 +31,6 @@ mygame/
 
 **Card budget:** a game prints to 1, 2, 4 or 8 cards, at 800 bytes of compressed cart per card. Eight cards (6,400 B) is the limit. `glyph build` shows where you are.
 
-Want to try GLYPHBOX without installing anything? Use the [browser playground](https://jarodalvarez.github.io/glyphbox/playground/).
+Want to try GLYPHBOX without installing anything? Use the [browser playground](https://toastedgreedo.github.io/glyphbox/playground/).
 
 The devkit is MIT licensed. See [LICENSE.md](../LICENSE.md).

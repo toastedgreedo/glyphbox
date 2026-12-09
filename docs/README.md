@@ -1,6 +1,6 @@
 # GLYPHBOX docs
 
-These pages are also on the website, where every example runs on a live console: **https://jarodalvarez.github.io/glyphbox/learn/**
+These pages are also on the website, where every example runs on a live console: **https://toastedgreedo.github.io/glyphbox/learn/**
 
 - **Learn:** make your first game in six lessons
   1. [Hello, screen](learn/01-hello.md)

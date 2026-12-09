@@ -94,7 +94,7 @@ def _emulator(explicit):
         if c and Path(c).exists():
             return c
     _die("can't find the GLYPHBOX emulator. Download it from "
-         "https://github.com/JarodAlvarez/glyphbox/releases, then put `glyphbox` on your PATH "
+         "https://github.com/toastedgreedo/glyphbox/releases, then put `glyphbox` on your PATH "
          "or pass --emulator /path/to/glyphbox.")
 
 

@@ -11,11 +11,11 @@ A 1-bit fantasy console you can build yourself. Games are written in Lua, printe
 | Frame rate | 30 fps |
 | Carts | Lua, up to 8 cards |
 
-**Website:** https://jarodalvarez.github.io/glyphbox/
+**Website:** https://toastedgreedo.github.io/glyphbox/
 
-**Try it:** the [browser playground](https://jarodalvarez.github.io/glyphbox/playground/) runs the real console in your browser. Write Lua, draw sprites, and run.
+**Try it:** the [browser playground](https://toastedgreedo.github.io/glyphbox/playground/) runs the real console in your browser. Write Lua, draw sprites, and run.
 
-**Learn:** [make your first game](https://jarodalvarez.github.io/glyphbox/learn/) in six lessons, with every example running on a live console. The [docs](docs/) cover the full API and the card budget.
+**Learn:** [make your first game](https://toastedgreedo.github.io/glyphbox/learn/) in six lessons, with every example running on a live console. The [docs](docs/) cover the full API and the card budget.
 
 **Make a game:** install the [devkit](devkit/) for `glyph new`, `glyph run` (live reload), `glyph build` and `glyph print`.
 

@@ -21,7 +21,7 @@ version = 1
 
 ## Build and print
 
-Install the [devkit](https://github.com/JarodAlvarez/glyphbox/tree/main/devkit), then:
+Install the [devkit](https://github.com/toastedgreedo/glyphbox/tree/main/devkit), then:
 
 ```bash
 cd catch
@@ -49,4 +49,4 @@ Either way, the console shows each card as it's read and starts the game when it
 ## Where next
 
 - The [API reference](../docs/api.html) lists everything the console can do.
-- The [games](https://github.com/JarodAlvarez/glyphbox/tree/main/games) come with their full source: Sunset Run, Glyph Golf, Chess, Tennis and Runner.
+- The [games](https://github.com/toastedgreedo/glyphbox/tree/main/games) come with their full source: Sunset Run, Glyph Golf, Chess, Tennis and Runner.

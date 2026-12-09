@@ -5,14 +5,14 @@ order: 3
 
 # Build a console
 
-A GLYPHBOX is a Raspberry Pi 3 in a 3D-printed case, with a 3.5" screen, a camera under the card slot and a controller that docks on magnets. This guide covers the whole build. The [bill of materials](https://github.com/JarodAlvarez/glyphbox/blob/main/hardware/BOM.csv) lists every part.
+A GLYPHBOX is a Raspberry Pi 3 in a 3D-printed case, with a 3.5" screen, a camera under the card slot and a controller that docks on magnets. This guide covers the whole build. The [bill of materials](https://github.com/toastedgreedo/glyphbox/blob/main/hardware/BOM.csv) lists every part.
 
 Expect a weekend, plus the wait for printed parts and the controller board. You'll need a soldering iron for the amplifier and the controller, a small screwdriver, and an M3 tap.
 
 ## 1. Order the parts
 
 - **Electronics:** everything in the BOM. The display, camera, LED strip and cables are the exact models the prototype uses. Others may work, but the case is sized for these.
-- **Printed parts:** the case STLs in [hardware/case/stl](https://github.com/JarodAlvarez/glyphbox/tree/main/hardware/case/stl). The prototype was printed in SLA resin by an online service. Resin gives crisp corners and engraving. FDM should work but hasn't been tested.
+- **Printed parts:** the case STLs in [hardware/case/stl](https://github.com/toastedgreedo/glyphbox/tree/main/hardware/case/stl). The prototype was printed in SLA resin by an online service. Resin gives crisp corners and engraving. FDM should work but hasn't been tested.
 
 | Part | Qty |
 |---|---|
@@ -22,7 +22,7 @@ Expect a weekend, plus the wait for printed parts and the controller board. You'
 | `glyphbox_usb_clamp.stl` | 1 |
 | Controller: `glyphbox_top_shell.stl`, `glyphbox_bottom_shell.stl` | 1 each |
 
-- **Controller board:** a custom PCB. Upload [`glyphbox-controller-v2-gerbers.zip`](https://github.com/JarodAlvarez/glyphbox/tree/main/hardware/controller/pcb) to a PCB maker such as JLCPCB: 2 layers, default options. The KiCad project is next to it.
+- **Controller board:** a custom PCB. Upload [`glyphbox-controller-v2-gerbers.zip`](https://github.com/toastedgreedo/glyphbox/tree/main/hardware/controller/pcb) to a PCB maker such as JLCPCB: 2 layers, default options. The KiCad project is next to it.
 
 > **Print services:** some reject walls thinner than 0.8 mm, or files that contain more than one separate body. The case is designed to pass both checks.
 
@@ -63,7 +63,7 @@ The speaker is a Game Boy DMG speaker, driven by a small PAM8403 amplifier board
 1. Order the controller PCB with its Gerber files.
 2. Solder the Raspberry Pi Pico flat onto the board by its castellated edges. Use flux, tack two opposite corners first to line it up, then work around the edge.
 3. Install CircuitPython on the Pico. Hold BOOTSEL while plugging it in, then drag the CircuitPython `.uf2` file onto the drive that appears.
-4. Copy `adafruit_hid` from the Adafruit CircuitPython library bundle into the Pico's `lib/` folder, and [`code.py`](https://github.com/JarodAlvarez/glyphbox/blob/main/hardware/controller/firmware/code.py) to its root.
+4. Copy `adafruit_hid` from the Adafruit CircuitPython library bundle into the Pico's `lib/` folder, and [`code.py`](https://github.com/toastedgreedo/glyphbox/blob/main/hardware/controller/firmware/code.py) to its root.
 5. Before fitting the membranes, test it: plug it into any computer and short each button's pads with tweezers. The arrows, Z and F2 keys should register.
 6. Fit the reproduction Game Boy Pocket membranes and buttons, then close the printed shell with four M2.5 screws. Glue two stacked 10 × 2 mm magnets into the shell's magnet pocket.
 
@@ -91,7 +91,7 @@ python3 -m pip install --user --break-system-packages "zxing-cpp==3.1.1"
 
 zxing-cpp reads the cards. Version 3.1.1 matters: an older version on the prototype failed to read cards that 3.1.1 reads every time.
 
-3. **Install the console software:** download `glyphbox-pi-arm64.tar.gz` from [Releases](https://github.com/JarodAlvarez/glyphbox/releases) and unpack it in your home folder:
+3. **Install the console software:** download `glyphbox-pi-arm64.tar.gz` from [Releases](https://github.com/toastedgreedo/glyphbox/releases) and unpack it in your home folder:
 
 ```bash
 tar xzf glyphbox-pi-arm64.tar.gz
