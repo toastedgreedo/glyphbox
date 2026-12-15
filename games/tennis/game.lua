@@ -1,11 +1,14 @@
 function ep(w)
   if w==1 then sp=sp+1 else sa=sa+1 end
   if (sp>=7 or sa>=7) and abs(sp-sa)>=2 then 
-    st=3 sfx(1,100-w*40,20,3,6) 
-  else 
-    st=2 sfx(1,40,12,2,6) 
+    st=3 chime(w==1 and {72,76,79,84} or {67,63,60,55})
+  else
+    st=2 chime(w==1 and {72,79} or {67,60})
   end
 end
+
+-- chime(notes): play a short run of notes on channel 1, one every 4 frames
+function chime(n) cq,ct=n,0 end
 
 function prj(x,d)
   return 10+d*.22+(x-10)*(1-d*.00402), 112-d*.88, 1-d*.0072
@@ -15,9 +18,15 @@ function _init()
   st,sp,sa,px,pd,ax,ad,at=-1,0,0,80,10,64,96,96
   bx,bd,bh,vx,vd,vh=80,10,0,0,0,0
   bc,bs,lh,hc,ac=0,2,0,0,0
+  cq,ct={},0
 end
 
 function _update()
+  if #cq>0 then
+    if ct%4==0 then sfx(1,table.remove(cq,1),5,1,5) end
+    ct=ct+1
+  end
+
   if st==-1 then
     if btnp(4) then st=0 end
     return
