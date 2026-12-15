@@ -31,7 +31,7 @@ OUT = os.path.join(HERE, 'stl')
 IN = 25.4
 
 # ---------------------------------------------------------------------------
-# PARAMS  (M = measured by Jarod on the cardboard prototype, A = assumed)
+# PARAMS  (M = measured on the cardboard prototype, A = assumed)
 # ---------------------------------------------------------------------------
 W = 140.0                 # M  5.5 in box width
 T = 3.0                   # A  wall thickness
